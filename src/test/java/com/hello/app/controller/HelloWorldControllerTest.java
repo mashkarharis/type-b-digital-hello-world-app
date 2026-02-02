@@ -33,6 +33,16 @@ class HelloWorldControllerTest {
 
     @Test
     void shouldReturnBadRequest_whenNameIsInvalid() throws Exception {
+        when(nameValidationService.isValid("Zebra")).thenReturn(false);
+
+        mockMvc.perform(get("/hello-world")
+                        .param("name", "Zebra"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("Invalid Input"));
+    }
+
+    @Test
+    void shouldReturnBadRequest_whenNameIsEmpty() throws Exception {
         when(nameValidationService.isValid("")).thenReturn(false);
 
         mockMvc.perform(get("/hello-world")
